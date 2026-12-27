@@ -1,5 +1,7 @@
 # KC-Fusion Cable Generator
 
+**English** | [繁體中文](README.zh-TW.md)
+
 **Design cable harnesses directly in Autodesk Fusion.**
 
 A community-oriented project for planning and generating editable 3D cable harnesses in mechanical assemblies, without requiring a proprietary connector catalog or production BOM.
