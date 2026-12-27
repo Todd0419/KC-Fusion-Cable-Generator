@@ -6,8 +6,8 @@
 
 A community-oriented project for planning and generating editable 3D cable harnesses in mechanical assemblies, without requiring a proprietary connector catalog or production BOM.
 
-> **Project status: pre-release / first native workflow demonstrated.**
-> The independent v0.1.1 local candidate has been tested by the project owner in Autodesk Fusion, including endpoint setup, interactive route editing, and 3D cable generation. The screenshots below show the actual result. Source and installable releases remain pending authorization and release review.
+> **Project status: v0.1.1-rc.1 public pre-release.**
+> The independent v0.1.1 candidate was tested by the project owner in Autodesk Fusion. Source and a standalone installation package are now available. [Download the pre-release ZIP](https://github.com/Todd0419/KC-Fusion-Cable-Generator/releases/tag/v0.1.1-rc.1) or read the [installation guide](INSTALL.md). Source license selection remains pending.
 
 ## Why this project exists
 
@@ -17,7 +17,7 @@ The goal is a general-purpose, locally operated Fusion add-in that creates 3D ge
 
 ## Development milestone: board-to-board 3D routing
 
-The independent local candidate preserves the original routing interface and workflow. The board-to-board demonstration was completed in Fusion on December 27, 2026. This is evidence of a successful workflow, not a claim that all native regression cases are complete or that a public installable release is available.
+The independent local candidate preserves the original routing interface and workflow. The board-to-board demonstration was completed in Fusion on December 27, 2026. This is evidence of a successful workflow, not a claim that all native regression cases are complete.
 
 - **Connector selection:** select supported PCBA-mounted connectors at A and B, establish endpoint positions and orientation, and configure cable properties.
 - **Interactive route editing:** draw the route, drag endpoint control arrows, insert or move intermediate control points, adjust lead-out direction and first-bend geometry, and optionally specify waypoints by coordinates or selected reference geometry.
@@ -56,21 +56,21 @@ The result shows a curved outer jacket and six individually colored exposed cond
 5. Generate the cable geometry in a test copy of the assembly.
 6. Review the result and adjust the route as the assembly changes.
 
-The first public release will demonstrate this workflow with synthetic endpoints and non-proprietary example dimensions. No company CAD or product data is required.
+The initial pre-release demonstrates this workflow with generic endpoint reference geometry and example dimensions. No company CAD or product data is required.
 
 ## Feature scope
 
 | Area | Intended capability | Public release status |
 | --- | --- | --- |
-| Routing | Start/end geometry, waypoints, route preview and editing | Planned |
-| 3D geometry | Cable jacket and individual conductor geometry | Planned |
-| Endpoint breakout | Adjustable exposed-conductor length and exit direction | Planned |
-| Bend checks | Configurable bend limits and clear validation feedback | Planned |
-| Wire presets | Generic core count, conductor insulation OD, jacket OD, colors and bend settings | Planned |
+| Routing | Start/end geometry, waypoints, route preview and editing | Local candidate demonstrated |
+| 3D geometry | Cable jacket and individual conductor geometry | Local candidate demonstrated |
+| Endpoint breakout | Adjustable exposed-conductor length and exit direction | Local candidate demonstrated |
+| Bend checks | Configurable bend limits and clear validation feedback | Local candidate demonstrated |
+| Wire presets | Generic core count, conductor insulation OD, jacket OD, colors and bend settings | Local candidate demonstrated |
 | Persistence | Save and re-open a harness in a test Fusion design | Planned |
 | Demo | Reproducible synthetic test assembly | Planned |
 
-Feature status above refers only to this independent community edition, not another implementation or private project.
+The first five items are implemented in the candidate; full native regression, persistence and broader synthetic fixtures remain under verification.
 
 ## Cable presets
 
@@ -107,11 +107,11 @@ There will be no production BOM, ordering information, internal part numbering, 
 
 ## Quick start
 
-> The first installable package is not available yet. The following instructions describe the intended Fusion setup and workflow. They will be checked against the first public release before it is offered for installation.
+> The pre-release package is available. Follow [INSTALL.md](INSTALL.md), including the one-time independent dependency setup.
 
 ### 1. Install in Autodesk Fusion (Windows)
 
-1. Download the release ZIP from the repository's Releases page once the first version is published.
+1. Download the v0.1.1-rc.1 ZIP from the repository's [Releases](https://github.com/Todd0419/KC-Fusion-Cable-Generator/releases/tag/v0.1.1-rc.1) page and follow the [installation guide](INSTALL.md). Run the one-time dependency setup before registering the add-in.
 2. Extract all files to a permanent folder. Do not run the add-in from inside a ZIP and do not move individual files out of its folder.
 3. Confirm that the add-in folder contains the Python entry file and matching `.manifest` file. The folder and both filenames must share the same base name.
 4. Open Autodesk Fusion and switch to the Design workspace.
@@ -132,7 +132,7 @@ See Autodesk's [add-in management guide](https://help.autodesk.com/cloudhelp/ENU
 - Preview the route, inspect bend and clearance feedback, adjust endpoint breakout lengths and waypoints if needed, then generate the 3D geometry.
 - Inspect the resulting assembly and save or undo the generated geometry as appropriate. Never treat a visual preview as proof of physical manufacturability.
 
-Command labels, screenshots, default preset values, and the exact supported Fusion version will be supplied and verified with the first release.
+Command labels and actual workflow screenshots are documented above; exact supported Fusion versions require further native compatibility validation.
 
 ### 3. Update or uninstall
 
@@ -147,7 +147,7 @@ Stop the add-in in the Scripts and Add-Ins dialog before replacing it. Back up y
 
 ### 使用者快速入門（繁體中文）
 
-首版發行後，先下載 ZIP 完整解壓縮，在 Fusion 的 Design 工作區開啟「Utilities → Add-Ins → Scripts and Add-Ins」，切換 Add-Ins 分頁，按加號加入外掛資料夾，再按 Run。選取兩端位置、選擇線材預設、設定出線方向和必經點，預覽確認後生成 3D 線束。第一次操作請使用空白測試設計，更新前先停止外掛並備份設計。
+下載預發行 ZIP 完整解壓縮，先執行一次依賴安裝腳本，再於 Fusion 的 Design 工作區開啟「Utilities → Add-Ins → Scripts and Add-Ins」，切換 Add-Ins 分頁，按加號加入外掛資料夾，再按 Run。選取兩端位置、選擇線材預設、設定出線方向和必經點，預覽確認後生成 3D 線束。第一次操作請使用空白測試設計，更新前先停止外掛並備份設計。
 
 ## Release roadmap
 
@@ -156,7 +156,7 @@ Stop the add-in in the Scripts and Add-Ins dialog before replacing it. Back up y
 - **Milestone 3 — Harness-first design:** create a standalone cable from a form, choosing A/B connectors or generic endpoints, cable type, wire count, length, breakout and routing parameters without first selecting connectors on a PCBA.
 - **Milestone 4 — Engineering drawing:** generate a generic 2D drawing from the saved 3D harness with an associative Fusion view where supported, dimension references, optional pin tables and PDF export. Validate actual native Drawing behavior before promising automation. Company templates and manufacturing metadata remain excluded.
 
-The roadmap describes future public milestones, not released functionality. The first public release remains pending.
+The roadmap describes future milestones; the initial 3D routing pre-release is available.
 
 ## Verification and maintenance
 
@@ -166,7 +166,7 @@ The goal is to support a maintainable community project through clear issues, fo
 
 ## License
 
-Pending ownership, authorization, and third-party dependency review. No source distribution or open-source license is granted by this pre-release document.
+Source publication authorized by the project owner. The source is publicly visible; an open-source license has not yet been selected. No additional reuse or redistribution permissions are granted. See [third-party notices](THIRD_PARTY_NOTICES.md).
 
 Autodesk Fusion is a separate product of Autodesk. KC-Fusion Cable Generator is an independent project and is not affiliated with or endorsed by Autodesk.
 
@@ -174,4 +174,4 @@ Autodesk Fusion is a separate product of Autodesk. KC-Fusion Cable Generator is 
 
 ### 繁體中文摘要
 
-KC-Fusion Cable Generator 的目標是在 Autodesk Fusion 內進行通用的 3D 線束規劃與生成，支援可調整的線材幾何、路徑預覽、散線和彎曲檢查。公開版只處理 3D 線束與通用線材預設，不包含公司 BOM、料號、CAD、製造工法、公司專用 PIN 表或工程圖交付資料。現階段正在準備公開版本，尚無可下載安裝的發行版。
+KC-Fusion Cable Generator 的目標是在 Autodesk Fusion 內進行通用的 3D 線束規劃與生成，支援可調整的線材幾何、路徑預覽、散線和彎曲檢查。公開版只處理 3D 線束與通用線材預設，不包含公司 BOM、料號、CAD、製造工法、公司專用 PIN 表或工程圖交付資料。已提供 v0.1.1-rc.1 預發行安裝包與原始碼。

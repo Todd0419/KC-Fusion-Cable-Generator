@@ -1,0 +1,13 @@
+{
+  "autodeskProduct": "Fusion360",
+  "type": "addin",
+  "id": "41c51cda-c080-4ce4-9b98-34e75b1dee20",
+  "author": "KC",
+  "description": {
+    "": "Community original routing UI preview; native validation pending"
+  },
+  "version": "0.1.1",
+  "runOnStartup": false,
+  "supportedOS": "windows",
+  "editEnabled": true
+}

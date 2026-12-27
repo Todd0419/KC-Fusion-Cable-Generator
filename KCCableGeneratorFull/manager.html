@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Harness Lite 06 · 線束管理</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f8;color:#173047;font:14px/1.55 "Microsoft JhengHei",system-ui,sans-serif}
+main{max-width:none;margin:auto;padding:clamp(12px,3vw,30px)}
+header,.bar,.details,.meta{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+h1,h2,p{margin:0;overflow-wrap:anywhere}h1{font-size:23px}h2{font-size:20px}small,.muted{color:#546e80}
+.brand{color:#067368;letter-spacing:2px;font-size:11px;font-weight:750}#mode{border-radius:5px;color:#066960;background:#d8efec;padding:4px 9px;font-weight:650}
+input,select,button{background:white;color:inherit;font:inherit;border:1px solid #cbd8df;border-radius:7px;padding:8px 12px;min-height:40px}
+button,select{cursor:pointer}button:hover{background:#eef7fa}button:disabled{opacity:.55;cursor:default}
+#edit{background:#08756e;color:white;border-color:#08756e}button:focus-visible,input:focus,select:focus{outline:3px solid #579ae4}
+#doc{max-width:100%;overflow-wrap:anywhere;margin:6px 0 15px}
+.board{display:grid;grid-template-columns:minmax(236px,32%) minmax(0,1fr);background:white;border:1px solid #dae3ea;border-radius:13px;overflow:hidden;min-height:490px}
+aside{border-right:1px solid #dfE6eb;min-width:0}.filters{display:flex;gap:6px;padding:14px 12px 10px}.filters input{width:100%;min-width:0}.filters select{padding:6px}
+#count{display:block;padding:0 15px 9px}#rows{max-height:none;overflow:visible}
+.item{width:100%;display:block;text-align:left;border:0;border-top:1px solid #e4eaee;border-radius:0;padding:14px 16px;overflow-wrap:anywhere}
+.item[aria-pressed=true]{background:#eaf6f5;box-shadow:inset 4px 0 #0b847a}.item strong{font-size:15px}.item .bar{margin-top:4px;font-size:13px}
+.dot{display:inline-block;vertical-align:middle;margin-right:8px;border:1px solid #8296a566;width:12px;height:12px;border-radius:50%}
+article{padding:20px;min-width:0}#view{background:radial-gradient(#ccdae2 1px,transparent 1.1px) center/15px 15px,#f7fafc;border-radius:9px;margin:16px 0 10px;position:relative}
+#view small{display:block;padding:8px 12px}svg{display:block;width:100%;height:clamp(140px,24vh,230px)}svg text{font:700 16px system-ui}
+.meta{border-bottom:1px solid #e1e8ec;padding:4px 3px 13px}.meta b{display:block;font:600 18px Consolas,monospace}
+h3{font-size:14px;margin:16px 0 8px}
+#pins{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#pins div{padding:7px 9px;background:#f1f5f7;border-radius:6px;font-family:Consolas,monospace}
+#points{font-family:Consolas,monospace;overflow-wrap:anywhere}
+#info{margin:10px 0;color:#526e80}#info.error{color:#a33124}
+[hidden]{display:none!important}
+@media(max-width:680px){.board{display:block;min-height:0}aside{border:0;border-bottom:1px solid #dae3ea}#rows{max-height:none}.item{padding:10px 14px}article{padding:15px}#pins{grid-template-columns:repeat(2,1fr)}.meta>div{flex:1 0 40%}.meta b{font-size:17px}h1{font-size:21px}}
+main{max-width:none;padding:10px 14px;height:100vh;height:100dvh;display:flex;flex-direction:column}
+header,#info,#doc{flex:none}#doc,#info{margin:4px 0;overflow-wrap:anywhere}
+.board{flex:1;min-height:0}aside,article{min-height:0;overflow:auto;overflow-wrap:anywhere}
+#rows{max-height:none;overflow:visible}.details>div{min-width:0}.item{padding:9px 12px}
+.filters{position:sticky;top:0;background:white;z-index:1}
+#back{display:none}
+@media(max-width:680px){
+ main{height:auto;padding:8px}.board{overflow:visible}aside,article{overflow:visible}
+ body:not(.reading) article,.reading aside{display:none}
+ #back{display:block;margin-bottom:10px}.details{flex-direction:column-reverse;align-items:stretch}
+ .brand{display:none}article{padding:10px}
+}
+@media(min-width:681px) and (max-height:440px){main{height:auto}.board{min-height:340px}}
+</style>
+<main>
+<header><div><div class="brand">HARNESS LITE　1.6.43.30</div><h1>線束管理</h1></div><div class="bar"><span id="mode">正在連線</span><button id="reload">重新整理</button></div></header>
+<p id="info" role="status">正在載入圖形清單。若持續停在這裡，請重開「線束管理」查看原生清單，並確認解壓完整。</p>
+<div id="doc" class="muted"></div>
+<div class="board">
+<aside><div class="filters"><input id="search" aria-label="搜尋名稱或料號" placeholder="搜尋已生成線束"><select id="filter" aria-label="篩選走線方式"><option value="">全部</option><option>自動</option><option>定長</option><option>最短搜尋</option><option>比較方案</option></select></div>
+<small id="count"></small><div id="rows"></div></aside>
+<article><button id="back">← 返回清單</button>
+<div id="empty" hidden>沒有相符的線束。</div>
+<div id="detail" hidden>
+<div class="details"><div><h2 id="title"></h2><p id="part" class="muted"></p></div><div class="bar" id="buttons"><button id="locate">選取元件</button><button id="edit">編輯線束</button><button id="toggle">顯示／隱藏</button></div></div>
+<div id="view"><div class="bar" style="padding:8px 10px"><small id="profile"></small><select id="plane" aria-label="投影平面"><option value="">自選最佳視角</option><option>XY</option><option>XZ</option><option>YZ</option></select></div>
+<svg viewBox="0 0 500 160" role="img" aria-label="主段外被投影"></svg><small id="projection"></small></div>
+<div class="meta" id="spec"></div>
+<h3>芯線配對　<small>幾何孔號 A → B</small></h3><div id="pins"></div>
+<h3 id="viaTitle"></h3><div id="points"></div>
+</div></article></div>
+
+</main>
+
+<script src="manager.js" onerror="document.getElementById('info').textContent='管理程式載入失敗，請重新解壓完整安裝包。'"></script></html>
