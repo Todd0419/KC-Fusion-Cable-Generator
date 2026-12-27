@@ -15,6 +15,17 @@ Cable routing is often treated as a late-stage mechanical task. A cable that see
 
 The goal is a general-purpose, locally operated Fusion add-in that creates 3D geometry from explicit cable parameters and selected assembly geometry. The community edition is intentionally focused on mechanical cable routing, not enterprise manufacturing data.
 
+## Development milestone: board-to-board 3D routing
+
+The existing local prototype has implemented a board-to-board route workflow in Fusion. The project is preparing to separate and validate these capabilities as an independent public add-in. This is evidence of the prototype's development, not a claim that this repository already contains an installable version.
+
+- **Connector selection:** select supported PCBA-mounted connectors at A and B, establish endpoint positions and orientation, and configure cable properties.
+- **Interactive route editing:** draw the route, drag endpoint control arrows, insert or move intermediate control points, adjust lead-out direction and first-bend geometry, and optionally specify waypoints by coordinates or selected reference geometry.
+- **Preview and smoothing:** preview the original route, compare a smoothed candidate, accept or cancel the candidate, and save or reopen route drafts. The solver checks conductor/jacket bend and clearance limits; a failed smoothing attempt does not authorize lowering those limits.
+- **Endpoint breakout:** independently adjust A/B breakout length and local bends, preview and apply changes. Preserve the original geometry until an edit is accepted.
+- **Cable generation:** choose the wire preset or configurable dimensions, review the full route, set the desired breakout lengths, and generate 3D jacket and conductor geometry. Existing route editing and preview support further adjustment.
+
+This is the current development foundation. A synthetic assembly and native Fusion regression in the independent package are required before the public release.
 ## Intended workflow
 
 1. Choose a cable preset or enter custom cable dimensions.
@@ -71,7 +82,7 @@ Geometry logic and Fusion integration will be separated where practical so calcu
 
 ## What is deliberately excluded
 
-There will be no production BOM, ordering information, internal part numbering, company connector or wire libraries, proprietary manufacturing rules, engineering-drawing automation, production pin mappings, company CAD files, credentials, or internal engineering documents. The repository is not intended to exchange or publish production data.
+There will be no production BOM, ordering information, internal part numbering, company connector or wire libraries, proprietary manufacturing rules, company-specific drawing automation, production pin mappings, company CAD files, credentials, or internal engineering documents. The repository is not intended to exchange or publish production data.
 
 ## Quick start
 
@@ -119,11 +130,12 @@ Stop the add-in in the Scripts and Add-Ins dialog before replacing it. Back up y
 
 ## Release roadmap
 
-- **0.1 — Core 3D routing:** separate the generic routing and geometry code, establish the public add-in identity, and verify a synthetic cable in Fusion.
-- **0.2 — Cable configuration:** provide generic editable presets, improve preview and endpoint editing, and document validation behavior.
-- **0.3 — Reliability and contributions:** add repeatable regression cases, installation documentation, a demonstration, issue templates, and release notes.
+- **Milestone 1 — Board-to-board 3D routing:** existing prototype implemented; extract the generic routing and geometry code, add a synthetic fixture and verify the independent Fusion add-in before public release.
+- **Milestone 2 — Connector database:** create a generic, openly documented connector registry using redistributable public data or user-provided local models. Select connector type, orientation, and terminal geometry without relying on an internal library.
+- **Milestone 3 — Harness-first design:** create a standalone cable from a form, choosing A/B connectors or generic endpoints, cable type, wire count, length, breakout and routing parameters without first selecting connectors on a PCBA.
+- **Milestone 4 — Engineering drawing:** generate a generic 2D drawing from the saved 3D harness with an associative Fusion view where supported, dimension references, optional pin tables and PDF export. Validate actual native Drawing behavior before promising automation. Company templates and manufacturing metadata remain excluded.
 
-Versions are proposed milestones, not shipped releases.
+The roadmap describes future public milestones, not released functionality. The first public release remains pending.
 
 ## Verification and maintenance
 
@@ -141,4 +153,4 @@ Autodesk Fusion is a separate product of Autodesk. KC-Fusion Cable Generator is 
 
 ### 繁體中文摘要
 
-KC-Fusion Cable Generator 的目標是在 Autodesk Fusion 內進行通用的 3D 線束規劃與生成，支援可調整的線材幾何、路徑預覽、散線和彎曲檢查。公開版只處理 3D 線束與通用線材預設，不包含公司 BOM、料號、CAD、製造工法、PIN 表或工程圖交付資料。現階段正在準備公開版本，尚無可下載安裝的發行版。
+KC-Fusion Cable Generator 的目標是在 Autodesk Fusion 內進行通用的 3D 線束規劃與生成，支援可調整的線材幾何、路徑預覽、散線和彎曲檢查。公開版只處理 3D 線束與通用線材預設，不包含公司 BOM、料號、CAD、製造工法、公司專用 PIN 表或工程圖交付資料。現階段正在準備公開版本，尚無可下載安裝的發行版。
