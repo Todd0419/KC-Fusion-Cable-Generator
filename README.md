@@ -6,8 +6,8 @@
 
 A community-oriented project for planning and generating editable 3D cable harnesses in mechanical assemblies, without requiring a proprietary connector catalog or production BOM.
 
-> **Project status: pre-release / source separation in progress.**
-> This repository currently contains the project scope and release plan only. The distributable Fusion add-in, demonstrations, and automated tests have not yet been published. There is no installable release at this time.
+> **Project status: pre-release / first native workflow demonstrated.**
+> The independent v0.1.1 local candidate has been tested by the project owner in Autodesk Fusion, including endpoint setup, interactive route editing, and 3D cable generation. The screenshots below show the actual result. Source and installable releases remain pending authorization and release review.
 
 ## Why this project exists
 
@@ -17,7 +17,7 @@ The goal is a general-purpose, locally operated Fusion add-in that creates 3D ge
 
 ## Development milestone: board-to-board 3D routing
 
-The existing local prototype has implemented a board-to-board route workflow in Fusion. The project is preparing to separate and validate these capabilities as an independent public add-in. This is evidence of the prototype's development, not a claim that this repository already contains an installable version.
+The independent local candidate preserves the original routing interface and workflow. The board-to-board demonstration was completed in Fusion on December 27, 2026. This is evidence of a successful workflow, not a claim that all native regression cases are complete or that a public installable release is available.
 
 - **Connector selection:** select supported PCBA-mounted connectors at A and B, establish endpoint positions and orientation, and configure cable properties.
 - **Interactive route editing:** draw the route, drag endpoint control arrows, insert or move intermediate control points, adjust lead-out direction and first-bend geometry, and optionally specify waypoints by coordinates or selected reference geometry.
@@ -25,7 +25,28 @@ The existing local prototype has implemented a board-to-board route workflow in 
 - **Endpoint breakout:** independently adjust A/B breakout length and local bends, preview and apply changes. Preserve the original geometry until an edit is accepted.
 - **Cable generation:** choose the wire preset or configurable dimensions, review the full route, set the desired breakout lengths, and generate 3D jacket and conductor geometry. Existing route editing and preview support further adjustment.
 
-This is the current development foundation. A synthetic assembly and native Fusion regression in the independent package are required before the public release.
+## Demonstration: from endpoint setup to finished 3D harness
+
+### 1. Select the two connectors and set breakout lengths
+
+The preview identifies both ends and displays adjustable lead-out lengths. The example shows approximately 24 mm at each end.
+
+<img src="docs/images/01-endpoint-selection.png" alt="Fusion endpoint selection with 24 mm breakout preview at each end" width="820">
+
+### 2. Edit the route interactively
+
+The centerline, individual conductor paths and control arrows allow the route and endpoint bends to be adjusted before geometry is created.
+
+<img src="docs/images/02-interactive-routing.png" alt="Interactive cable centerline and colored exposed-conductor route preview with control arrows" width="820">
+
+### 3. Generate the 3D harness
+
+The result shows a curved outer jacket and six individually colored exposed conductors connected to both ends of the example assembly.
+
+<img src="docs/images/03-generated-harness.png" alt="Generated 3D cable jacket and six exposed colored conductors between two boards" width="820">
+
+*Actual Fusion screenshots supplied by the project owner; local candidate v0.1.1, December 27, 2026. Demonstration only, not manufacturing qualification.*
+
 ## Intended workflow
 
 1. Choose a cable preset or enter custom cable dimensions.
@@ -130,7 +151,7 @@ Stop the add-in in the Scripts and Add-Ins dialog before replacing it. Back up y
 
 ## Release roadmap
 
-- **Milestone 1 — Board-to-board 3D routing:** existing prototype implemented; extract the generic routing and geometry code, add a synthetic fixture and verify the independent Fusion add-in before public release.
+- **Milestone 1 — Board-to-board 3D routing:** implemented in the independent local candidate; endpoint setup, interactive editing and 3D generation demonstrated in Fusion. Complete release and authorization review before public source distribution.
 - **Milestone 2 — Connector database:** create a generic, openly documented connector registry using redistributable public data or user-provided local models. Select connector type, orientation, and terminal geometry without relying on an internal library.
 - **Milestone 3 — Harness-first design:** create a standalone cable from a form, choosing A/B connectors or generic endpoints, cable type, wire count, length, breakout and routing parameters without first selecting connectors on a PCBA.
 - **Milestone 4 — Engineering drawing:** generate a generic 2D drawing from the saved 3D harness with an associative Fusion view where supported, dimension references, optional pin tables and PDF export. Validate actual native Drawing behavior before promising automation. Company templates and manufacturing metadata remain excluded.
