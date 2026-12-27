@@ -6,8 +6,8 @@
 
 A community-oriented project for planning and generating editable 3D cable harnesses in mechanical assemblies, without requiring a proprietary connector catalog or production BOM.
 
-> **Project status: v0.1.1-rc.1 public pre-release.**
-> The independent v0.1.1 candidate was tested by the project owner in Autodesk Fusion. Source and a standalone installation package are now available. [Download the pre-release ZIP](https://github.com/Todd0419/KC-Fusion-Cable-Generator/releases/tag/v0.1.1-rc.1) or read the [installation guide](INSTALL.md). Source license selection remains pending.
+> **Project status: v0.1.1-rc.2 public pre-release.**
+> The independent v0.1.1 candidate was tested by the project owner in Autodesk Fusion. Source and a standalone installation package are now available. [Download the pre-release ZIP](https://github.com/Todd0419/KC-Fusion-Cable-Generator/releases/tag/v0.1.1-rc.2) or read the [installation guide](INSTALL.md). Source is available under the [MIT License](LICENSE).
 
 ## Why this project exists
 
@@ -111,7 +111,7 @@ There will be no production BOM, ordering information, internal part numbering, 
 
 ### 1. Install in Autodesk Fusion (Windows)
 
-1. Download the v0.1.1-rc.1 ZIP from the repository's [Releases](https://github.com/Todd0419/KC-Fusion-Cable-Generator/releases/tag/v0.1.1-rc.1) page and follow the [installation guide](INSTALL.md). Run the one-time dependency setup before registering the add-in.
+1. Download the v0.1.1-rc.2 ZIP from the repository's [Releases](https://github.com/Todd0419/KC-Fusion-Cable-Generator/releases/tag/v0.1.1-rc.2) page and follow the [installation guide](INSTALL.md). Run the one-time dependency setup before registering the add-in.
 2. Extract all files to a permanent folder. Do not run the add-in from inside a ZIP and do not move individual files out of its folder.
 3. Confirm that the add-in folder contains the Python entry file and matching `.manifest` file. The folder and both filenames must share the same base name.
 4. Open Autodesk Fusion and switch to the Design workspace.
@@ -166,7 +166,7 @@ The goal is to support a maintainable community project through clear issues, fo
 
 ## License
 
-Source publication authorized by the project owner. The source is publicly visible; an open-source license has not yet been selected. No additional reuse or redistribution permissions are granted. See [third-party notices](THIRD_PARTY_NOTICES.md).
+The project source is released under the [MIT License](LICENSE). See [third-party notices](THIRD_PARTY_NOTICES.md).
 
 Autodesk Fusion is a separate product of Autodesk. KC-Fusion Cable Generator is an independent project and is not affiliated with or endorsed by Autodesk.
 
@@ -174,4 +174,4 @@ Autodesk Fusion is a separate product of Autodesk. KC-Fusion Cable Generator is 
 
 ### 繁體中文摘要
 
-KC-Fusion Cable Generator 的目標是在 Autodesk Fusion 內進行通用的 3D 線束規劃與生成，支援可調整的線材幾何、路徑預覽、散線和彎曲檢查。公開版只處理 3D 線束與通用線材預設，不包含公司 BOM、料號、CAD、製造工法、公司專用 PIN 表或工程圖交付資料。已提供 v0.1.1-rc.1 預發行安裝包與原始碼。
+KC-Fusion Cable Generator 的目標是在 Autodesk Fusion 內進行通用的 3D 線束規劃與生成，支援可調整的線材幾何、路徑預覽、散線和彎曲檢查。公開版只處理 3D 線束與通用線材預設，不包含公司 BOM、料號、CAD、製造工法、公司專用 PIN 表或工程圖交付資料。已提供 v0.1.1-rc.2 預發行安裝包與原始碼。

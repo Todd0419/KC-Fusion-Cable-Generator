@@ -23,4 +23,4 @@
 
 ## 發布
 
-此預發行版已由權利人確認可公開。原始碼公開可見，但尚未選定專案開源授權，暫不授予額外利用或再散布權利。第三方函式庫由自身套件來源安裝，未將其二進位檔直接打包。評估清單見 THIRD_PARTY_NOTICES.md 與 RELEASE_NOTES.md。
+本預發行版原始碼採用 [MIT 授權](LICENSE)。第三方函式庫由自身套件來源安裝，未將其二進位檔直接打包。評估清單見 THIRD_PARTY_NOTICES.md 與 RELEASE_NOTES.md。

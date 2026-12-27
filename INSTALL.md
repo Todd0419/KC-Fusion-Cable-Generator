@@ -23,4 +23,4 @@ See the actual three-step demonstration at https://github.com/Todd0419/KC-Fusion
 
 ## Distribution
 
-This pre-release is published with the owner's authorization. Source is publicly visible; a project source license has not yet been selected, so no additional reuse or redistribution permission is granted. Third-party libraries are installed from their own package source rather than bundled. See THIRD_PARTY_NOTICES.md and RELEASE_NOTES.md.
+The project source is released under the [MIT License](LICENSE). Third-party libraries are installed from their own package source rather than bundled. See THIRD_PARTY_NOTICES.md and RELEASE_NOTES.md.

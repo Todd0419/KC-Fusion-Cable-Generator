@@ -6,8 +6,8 @@
 
 本專案以通用機械組立設計為目標，讓使用者依線材規格、接頭端點與路徑條件建立可編輯的 3D 線束，不依賴專有接頭資料庫或生產 BOM。
 
-> **目前狀態：v0.1.1-rc.1 公開預發行版。**
-> 獨立候選版 v0.1.1 已由專案作者在 Autodesk Fusion 實測，完成端點設定、互動走線編輯與 3D 線束生成。原始碼及獨立安裝包已公開：[下載預發行版](https://github.com/Todd0419/KC-Fusion-Cable-Generator/releases/tag/v0.1.1-rc.1)｜[安裝說明](INSTALL.zh-TW.md)。專案開源授權仍待選定。
+> **目前狀態：v0.1.1-rc.2 公開預發行版。**
+> 獨立候選版 v0.1.1 已由專案作者在 Autodesk Fusion 實測，完成端點設定、互動走線編輯與 3D 線束生成。原始碼及獨立安裝包已公開：[下載預發行版](https://github.com/Todd0419/KC-Fusion-Cable-Generator/releases/tag/v0.1.1-rc.2)｜[安裝說明](INSTALL.zh-TW.md)。專案原始碼採用 [MIT 授權](LICENSE)。
 
 ## 專案目的
 
@@ -159,6 +159,6 @@ Fusion 3D 線束幾何生成
 
 ## 授權
 
-專案作者已確認可公開程式，原始碼公開可見；專案開源授權尚未選定，不表示已授予額外利用或再散布權利。第三方套件依各自授權，見 [第三方套件聲明](THIRD_PARTY_NOTICES.md)。
+專案原始碼採用 [MIT 授權](LICENSE)，可依其條款使用、修改及再散布。第三方套件依各自授權，見 [第三方套件聲明](THIRD_PARTY_NOTICES.md)。
 
 Autodesk Fusion 為 Autodesk 的獨立產品。本專案為獨立社群專案，與 Autodesk 無隸屬或背書關係。

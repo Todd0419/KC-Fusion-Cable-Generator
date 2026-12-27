@@ -8,4 +8,4 @@ This package does not redistribute binary dependencies. It installs a separate P
 | cadquery-ocp | 7.8.1.1.post1 | Wrapper wheel contains Apache License 2.0; upstream Open CASCADE and bundled components have their own applicable terms |
 | VTK | 9.3.1 | BSD-family notice in installed wheel |
 
-Python and Autodesk Fusion are separate products; neither is redistributed here. Fusion Python API is provided by Autodesk. The dependency installation also resolves their transitive dependencies, whose notices remain in the installed wheel metadata. Review their full upstream terms before any redistribution. Publication is authorized; selection of a project source license remains pending.
+Python and Autodesk Fusion are separate products; neither is redistributed here. Fusion Python API is provided by Autodesk. The dependency installation also resolves their transitive dependencies, whose notices remain in the installed wheel metadata. Review their full upstream terms before any redistribution. Project source is covered by the MIT License; dependency licenses remain separate.
