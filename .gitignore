@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+.runtime/
+.local/
+.env*
+*.log
+*.step
+*.stp
+*.f3d
+*.f3z
+*.dwg
+*.dxf
+*.pdf
+*.zip
